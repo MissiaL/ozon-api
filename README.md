@@ -1,12 +1,18 @@
 # ozon-api — Claude/Agent Skill для Ozon Seller API + Performance API
 
 Skill-репозиторий: полные официальные OpenAPI 3.0 спеки Ozon Seller API
-(481 операция, 56 разделов) и Ozon Performance API — рекламы (48 операций,
+(483 операции, 56 разделов) и Ozon Performance API — рекламы (48 операций,
 6 разделов) + CLI для навигации по ним.
 
-Оба официальных снимка проверены 3 октября 2026 года. `x-source` содержит URL,
-дату проверки и SHA-256 скачанного исходника; работоспособность методов с ключом
+Оба официальных снимка получены 18 октября 2026 года через браузер с официальных
+`swagger.json` с параметром для обхода устаревшего CDN-кеша. `x-source` содержит URL,
+дату проверки и SHA-256 сохранённого исходного JSON; работоспособность методов с ключом
 продавца этой проверкой не подтверждалась.
+
+В Seller API добавлены отвязка штрихкода и проверка выполнения плана отгрузок.
+Обновлены схемы возвратов, складов и сертификатов. Старые методы этикеток FBS
+помечены устаревшими: отключение назначено на 2 ноября 2026 года. В Performance API
+уточнены лимиты операций с кампаниями. Подробности миграций — в [SKILL.md](SKILL.md).
 
 - [SKILL.md](SKILL.md) — точка входа для агента: авторизация, паттерны вызова, грабли.
 - [references/ozon-seller-openapi.json](references/ozon-seller-openapi.json) — спек с официального
@@ -26,8 +32,8 @@ docs.ozon.ru за антиботом, поэтому swagger.json надо ск�
 может вернуть устаревшую CDN-копию. Затем:
 
 ```bash
-python3 scripts/build_spec.py --api seller --input seller.json --checked-at 2026-10-03
-python3 scripts/build_spec.py --api performance --input perf.json --checked-at 2026-10-03
+python3 scripts/build_spec.py --api seller --input seller.json --checked-at 2026-10-18
+python3 scripts/build_spec.py --api performance --input perf.json --checked-at 2026-10-18
 python3 scripts/test_skill.py
 ```
 

@@ -1,6 +1,6 @@
 # Ozon Seller API — индекс категорий
 
-Источник: [официальный OpenAPI](https://docs.ozon.ru/api/seller/swagger.json), проверен 2026-10-03. Полный спек: [ozon-seller-openapi.json](./ozon-seller-openapi.json) (481 путей / 481 операций).
+Источник: [официальный OpenAPI](https://docs.ozon.ru/api/seller/swagger.json), проверен 2026-10-18. Полный спек: [ozon-seller-openapi.json](./ozon-seller-openapi.json) (483 путей / 483 операций).
 
 **Не читай OpenAPI целиком.** Используй `scripts/lookup_endpoint.py` (`tags`/`search`/`show`).
 
@@ -38,40 +38,11 @@
 - `POST   /v2/posting/fbs/digital/act/check-status` ⚠️ deprecated — Статус формирования накладной
 - `POST   /v2/posting/fbs/digital/act/get-pdf` ⚠️ deprecated — Получить лист отгрузки по перевозке
 
-## Прочие методы (`BetaMethod`, 26) — группа «Бета-методы»
-
-- `POST   /v1/analytics/category/comparison` — Получить информацию о сравнении категорий
-- `POST   /v1/analytics/decommissioned-goods` — Получить отчёт о списанных товарах
-- `POST   /v1/analytics/local-sale/clusters-items/info` — Получить информацию о локальности продаж по кластерам
-- `POST   /v1/analytics/local-sale/items-clusters/info` — Получить информацию о локальности продаж товара по кластерам
-- `POST   /v1/analytics/local-sale/total` — Получить общую информацию о локальности продаж
-- `POST   /v1/analytics/manage/stocks` — Управление остатками
-- `POST   /v1/description-category/dependent-attributes` — Получить зависимые характеристики
-- `POST   /v1/description-category/dependent-attributes/values` — Получить возможные значения дочерней характеристики
-- `POST   /v1/finance/accrual/by-day` — Получить начисления за день
-- `POST   /v1/finance/accrual/postings` — Получить начисления по отправлениям
-- `POST   /v1/finance/accrual/types` — Получить справочник начислений
-- `POST   /v1/finance/balance` — Получить отчёт о балансе
-- `POST   /v1/posting/fbp/get` — Получить информацию об отправлении по идентификатору
-- `POST   /v1/product/stairway-discount/by-quantity/get` — Получить информацию о скидке от количества
-- `POST   /v1/product/stairway-discount/by-quantity/set` — Управлять скидкой от количества
-- `POST   /v1/product/visibility/info` — Получить информацию о видимости товара
-- `POST   /v1/product/visibility/set` — Настроить видимость товара на витрине Ozon и Ozon Селект
-- `POST   /v1/removal/from-stock/list` — Отчёт по вывозу и утилизации со стока FBO
-- `POST   /v1/removal/from-supply/list` — Отчёт по вывозу и утилизации с поставки FBO
-- `POST   /v1/report/realization/posting/create` — Получить позаказный отчёт о реализации товаров
-- `POST   /v1/warehouse/rfbs/return-point/list` — Получить список пунктов возврата для склада rFBS
-- `POST   /v2/actions/discounts-task/list` — Получить список заявок на скидку
-- `POST   /v2/posting/digital/list` — Получить список отправлений
-- `POST   /v2/product/certificate/create` — Создать сертификат качества
-- `POST   /v2/product/certification/options` — Получить параметры для создания сертификата качества
-- `POST   /v2/product/certification/params` — Получить обязательные параметры для создания сертификата качества
-
 ## Обработка заказов FBS и rFBS (`FBS`, 25) — группа «Базовые методы»
 
 - `POST   /v1/posting/fbs/cancel-reason` — Причины отмены отправления
-- `POST   /v1/posting/fbs/package-label/create` — Создать задание на выгрузку этикеток
-- `POST   /v1/posting/fbs/package-label/get` — Получить файл с этикетками
+- `POST   /v1/posting/fbs/package-label/create` ⚠️ deprecated — Создать задание на выгрузку этикеток
+- `POST   /v1/posting/fbs/package-label/get` ⚠️ deprecated — Получить файл с этикетками
 - `POST   /v1/posting/fbs/pick-up-code/verify` — Проверить код курьера
 - `POST   /v1/posting/fbs/restrictions` — Получить ограничения пункта приёма
 - `POST   /v1/posting/global/etgb` — Таможенные декларации ETGB
@@ -81,8 +52,8 @@
 - `POST   /v2/posting/fbs/cancel` — Отменить отправление
 - `POST   /v2/posting/fbs/cancel-reason/list` — Причины отмены отправлений
 - `POST   /v2/posting/fbs/get-by-barcode` — Получить информацию об отправлении по штрихкоду
-- `POST   /v2/posting/fbs/package-label` — Напечатать этикетку
-- `POST   /v2/posting/fbs/package-label/create` — Создать задание на формирование этикеток
+- `POST   /v2/posting/fbs/package-label` ⚠️ deprecated — Напечатать этикетку
+- `POST   /v2/posting/fbs/package-label/create` ⚠️ deprecated — Создать задание на формирование этикеток
 - `POST   /v2/posting/fbs/package-label/get` — Получить файл с этикетками
 - `POST   /v2/posting/fbs/product/cancel` — Отменить отправку некоторых товаров в отправлении
 - `POST   /v2/posting/fbs/product/country/list` — Список доступных стран-изготовителей
@@ -122,6 +93,33 @@
 - `POST   /v2/draft/supply/create` — Создать заявку на поставку по черновику
 - `POST   /v2/draft/supply/create/status` — Получить информацию о создании заявки на поставку
 - `POST   /v2/draft/timeslot/info` — Получить список доступных таймслотов
+
+## Прочие методы (`BetaMethod`, 24) — группа «Бета-методы»
+
+- `POST   /v1/analytics/category/comparison` — Получить информацию о сравнении категорий
+- `POST   /v1/analytics/decommissioned-goods` — Получить отчёт о списанных товарах
+- `POST   /v1/analytics/local-sale/clusters-items/info` — Получить информацию о локальности продаж по кластерам
+- `POST   /v1/analytics/local-sale/items-clusters/info` — Получить информацию о локальности продаж товара по кластерам
+- `POST   /v1/analytics/local-sale/total` — Получить общую информацию о локальности продаж
+- `POST   /v1/analytics/manage/stocks` — Управление остатками
+- `POST   /v1/description-category/dependent-attributes` — Получить зависимые характеристики
+- `POST   /v1/description-category/dependent-attributes/values` — Получить возможные значения дочерней характеристики
+- `POST   /v1/finance/accrual/by-day` — Получить начисления за день
+- `POST   /v1/finance/accrual/postings` — Получить начисления по отправлениям
+- `POST   /v1/finance/accrual/types` — Получить справочник начислений
+- `POST   /v1/finance/balance` — Получить отчёт о балансе
+- `POST   /v1/posting/fbp/get` — Получить информацию об отправлении по идентификатору
+- `POST   /v1/product/stairway-discount/by-quantity/get` — Получить информацию о скидке от количества
+- `POST   /v1/product/stairway-discount/by-quantity/set` — Управлять скидкой от количества
+- `POST   /v1/product/visibility/info` — Получить информацию о видимости товара
+- `POST   /v1/product/visibility/set` — Настроить видимость товара на витрине Ozon и Ozon Селект
+- `POST   /v1/removal/from-stock/list` — Отчёт по вывозу и утилизации со стока FBO
+- `POST   /v1/removal/from-supply/list` — Отчёт по вывозу и утилизации с поставки FBO
+- `POST   /v1/report/realization/posting/create` — Получить позаказный отчёт о реализации товаров
+- `POST   /v1/supply-order/shipment-plan-compliance/get` — Получить информацию о выполнении плана отгрузок
+- `POST   /v1/warehouse/rfbs/return-point/list` — Получить список пунктов возврата для склада rFBS
+- `POST   /v2/actions/discounts-task/list` — Получить список заявок на скидку
+- `POST   /v2/posting/digital/list` — Получить список отправлений
 
 ## Загрузка и обновление товаров (`ProductAPI`, 21) — группа «Базовые методы»
 
@@ -167,6 +165,27 @@
 - `POST   /v1/seller-actions/update/multi-level-discount` — Обновить акцию с механикой «Многоуровневая скидка от суммы»
 - `POST   /v1/seller-actions/update/voucher` — Обновить акцию с механикой «Скидка по промокоду»
 - `POST   /v1/seller-actions/voucher/get` — Получить файл с промокодами в формате CSV
+
+## Сертификаты качества (`CertificationAPI`, 18) — группа «Базовые методы»
+
+- `GET    /v1/product/certificate/accordance-types` — Список типов соответствия требованиям (версия 1)
+- `POST   /v1/product/certificate/bind` — Привязать сертификат к товару
+- `POST   /v1/product/certificate/create` ⚠️ deprecated — Добавить сертификаты для товаров
+- `POST   /v1/product/certificate/delete` — Удалить сертификат
+- `POST   /v1/product/certificate/info` — Информация о сертификате
+- `POST   /v1/product/certificate/list` — Список сертификатов
+- `POST   /v1/product/certificate/product_status/list` — Список возможных статусов товаров
+- `POST   /v1/product/certificate/products/list` — Список товаров, привязанных к сертификату
+- `POST   /v1/product/certificate/rejection_reasons/list` — Возможные причины отклонения сертификата
+- `POST   /v1/product/certificate/status/list` — Возможные статусы сертификатов
+- `GET    /v1/product/certificate/types` — Справочник типов документов
+- `POST   /v1/product/certificate/unbind` — Отвязать товар от сертификата
+- `POST   /v1/product/certification/list` — Список сертифицируемых категорий
+- `GET    /v2/product/certificate/accordance-types/list` — Список типов соответствия требованиям (версия 2)
+- `POST   /v2/product/certificate/create` — Создать сертификат качества
+- `POST   /v2/product/certification/list` — Список сертифицируемых категорий
+- `POST   /v2/product/certification/options` — Получить параметры для создания сертификата качества
+- `POST   /v2/product/certification/params` — Получить обязательные параметры для создания сертификата качества
 
 ## Создание FBS-складов и управление ими (`FBSWarehouseSetup`, 17) — группа «Базовые методы»
 
@@ -225,24 +244,6 @@
 - `POST   /v3/posting/fbo/list` — Получить список отправлений
 - `POST   /v3/supply-order/get` — Информация о заявке на поставку
 - `POST   /v3/supply-order/list` — Список заявок на поставку на склад Ozon
-
-## Сертификаты качества (`CertificationAPI`, 15) — группа «Базовые методы»
-
-- `GET    /v1/product/certificate/accordance-types` — Список типов соответствия требованиям (версия 1)
-- `POST   /v1/product/certificate/bind` — Привязать сертификат к товару
-- `POST   /v1/product/certificate/create` ⚠️ deprecated — Добавить сертификаты для товаров
-- `POST   /v1/product/certificate/delete` — Удалить сертификат
-- `POST   /v1/product/certificate/info` — Информация о сертификате
-- `POST   /v1/product/certificate/list` — Список сертификатов
-- `POST   /v1/product/certificate/product_status/list` — Список возможных статусов товаров
-- `POST   /v1/product/certificate/products/list` — Список товаров, привязанных к сертификату
-- `POST   /v1/product/certificate/rejection_reasons/list` — Возможные причины отклонения сертификата
-- `POST   /v1/product/certificate/status/list` — Возможные статусы сертификатов
-- `GET    /v1/product/certificate/types` — Справочник типов документов
-- `POST   /v1/product/certificate/unbind` — Отвязать товар от сертификата
-- `POST   /v1/product/certification/list` — Список сертифицируемых категорий
-- `GET    /v2/product/certificate/accordance-types/list` — Список типов соответствия требованиям (версия 2)
-- `POST   /v2/product/certification/list` — Список сертифицируемых категорий
 
 ## Работа с транспортными грузоместами FBO (`FBOTransport`, 14) — группа «Бета-методы»
 
@@ -628,6 +629,12 @@
 - `POST   /v1/receipts/seller/list` — Получить список чеков продавца
 - `POST   /v1/receipts/upload` — Загрузить чек
 
+## Штрихкоды товаров (`BarcodeAPI`, 3) — группа «Базовые методы»
+
+- `POST   /v1/barcode/add` — Привязать штрихкод к товару
+- `POST   /v1/barcode/delete` — Отвязать штрихкод от товара
+- `POST   /v1/barcode/generate` — Создать штрихкод для товара
+
 ## Информация по кабинету продавца (`SellerInfo`, 2) — группа «Базовые методы»
 
 - `POST   /v1/seller/info` — Информация о кабинете продавца
@@ -637,11 +644,6 @@
 
 - `POST   /v1/fbp/order/pick-up/cancel` — Отменить pick-up поставку
 - `POST   /v1/fbp/order/pick-up/dlv/edit` — Изменить данные о точке забора
-
-## Штрихкоды товаров (`BarcodeAPI`, 2) — группа «Базовые методы»
-
-- `POST   /v1/barcode/add` — Привязать штрихкод к товару
-- `POST   /v1/barcode/generate` — Создать штрихкод для товара
 
 ## Информация по API-ключу (`APIkey`, 1) — группа «Базовые методы»
 

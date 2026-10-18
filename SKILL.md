@@ -7,10 +7,10 @@ description: "Use for Ozon Seller API and Ozon Performance API work: товар�
 
 This skill helps you call two Ozon APIs, each with its own bundled official OpenAPI 3.0 spec:
 
-- **Seller API** (`https://api-seller.ozon.ru`) — товары, цены, заказы, поставки, отчёты: 481 operations across 56 sections. Everything below describes it unless said otherwise.
+- **Seller API** (`https://api-seller.ozon.ru`) — товары, цены, заказы, поставки, отчёты: 483 operations across 56 sections. Everything below describes it unless said otherwise.
 - **Performance API** (`https://api-performance.ozon.ru`) — реклама: кампании, статистика, ставки: 48 operations across 6 sections. Different host, different credentials, different auth — see [the dedicated section](#ozon-performance-api--реклама) at the end.
 
-Both official snapshots were fetched on **2026-10-03**. Their `x-source` records the source URL, verification date, and SHA-256 of the downloaded source. These are documentation snapshots; endpoint availability and account permissions still require a live authenticated request. The seller spec is large; use the helpers below to pull only what you need.
+Both official snapshots were fetched on **2026-10-18**. Their `x-source` records the source URL, verification date, and SHA-256 of the captured source JSON. These are documentation snapshots; endpoint availability and account permissions still require a live authenticated request. The seller spec is large; use the helpers below to pull only what you need.
 
 ## Authentication — Client-Id + Api-Key headers
 
@@ -84,7 +84,7 @@ For Python, use `requests`/`httpx` with the same two headers. No SDK needed — 
 ## Conventions and gotchas
 
 - **Base URL** is `https://api-seller.ozon.ru` (no trailing slash). Paths from the spec are appended directly.
-- **Almost everything is POST.** 475 of 481 operations are `POST` with a JSON body — including pure reads ("получить список", "информация о..."). The few `GET`s are file downloads (labels, PDF). Don't assume REST semantics.
+- **Almost everything is POST.** 477 of 483 operations are `POST` with a JSON body — including pure reads ("получить список", "информация о..."). The few `GET`s are file downloads (labels, PDF). Don't assume REST semantics.
 - **Empty body is still a body.** Even when all parameters are optional, send `{}` with `Content-Type: application/json`.
 - **Three product identifiers**, not interchangeable:
   - `offer_id` — артикул продавца (string, your own ID);
@@ -114,8 +114,8 @@ Error bodies follow the google.rpc style:
 - `400` — validation: re-read the request schema with `show`.
 - `403` — wrong/insufficient Api-Key role, missing Premium subscription, or the method needs a different access level. Tell the user which permission to add when generating a key.
 - `404` — wrong path or the entity doesn't belong to this Client-Id.
-- `429` — rate limit: back off, retry with exponential backoff.
-- `5xx` — Ozon's side: retry with backoff.
+- `429` — rate limit: honor `Retry-After` and use bounded backoff when repeating the operation is safe.
+- `5xx` / timeout — retry reads with bounded backoff; verify the outcome of writes before resending. HTTP POST alone does not identify a write in this API.
 
 When you report an error to the user, include the HTTP status and relevant error body with secrets and private data redacted.
 
@@ -125,8 +125,8 @@ When you report an error to the user, include the HTTP status and relevant error
 
 | Group | # | What's inside |
 |---|---:|---|
-| Базовые методы | 323 | Товары (`ProductAPI`, `CategoryAPI`, `BarcodeAPI`), цены и остатки (`Prices&StocksAPI`), заказы и отправления FBS/rFBS (`FBS`, `DeliveryFBS`, `DeliveryrFBS`, `FBS&rFBSMarks`), поставки FBO (`FboSupplyRequest`, `FBO`), склады (`WarehouseAPI`, `FBSWarehouseSetup`), возвраты (`ReturnsAPI`, `RFBSReturnsAPI`, `ReturnAPI`), отмены, акции (`Promos`), стратегии цен (`PricingStrategyAPI`), сертификаты, отчёты (`ReportAPI`), финансы (`FinanceAPI`), аналитика, рейтинг, чаты, цифровые товары, отзывы, вопросы и ответы |
-| Бета-методы | 133 | FBP-поставки (черновики/поставки direct, drop-off, pick-up), грузоместа FBS/FBO (`CarriageAPI`, `FBOTransport`), акции продавца (`SellerActions`), пуш-уведомления |
+| Базовые методы | 327 | Товары (`ProductAPI`, `CategoryAPI`, `BarcodeAPI`), цены и остатки (`Prices&StocksAPI`), заказы и отправления FBS/rFBS (`FBS`, `DeliveryFBS`, `DeliveryrFBS`, `FBS&rFBSMarks`), поставки FBO (`FboSupplyRequest`, `FBO`), склады (`WarehouseAPI`, `FBSWarehouseSetup`), возвраты (`ReturnsAPI`, `RFBSReturnsAPI`, `ReturnAPI`), отмены, акции (`Promos`), стратегии цен (`PricingStrategyAPI`), сертификаты, отчёты (`ReportAPI`), финансы (`FinanceAPI`), аналитика, рейтинг, чаты, цифровые товары, отзывы, вопросы и ответы |
+| Бета-методы | 131 | FBP-поставки (черновики/поставки direct, drop-off, pick-up), грузоместа FBS/FBO (`CarriageAPI`, `FBOTransport`), акции продавца (`SellerActions`), пуш-уведомления |
 | Ozon Доставка | 15 | Интеграция «Ozon Доставка» для внешних магазинов (`OrderAPI`, `DeliveryAPI`) — не то же самое, что доставка маркетплейса |
 | Premium-методы | 10 | Расширенная аналитика, ежедневные отчёты о реализации — только с подпиской Premium |
 
@@ -161,6 +161,7 @@ Performance-specific gotchas:
 - **Statistics are async**: `POST /api/client/statistics` (or `/statistics/video`, `/statistics/attribution`) returns a `UUID` → poll `GET /api/client/statistics/{UUID}` until ready → download via `GET /api/client/statistics/report?UUID=...`. Response format is CSV for one campaign, ZIP of CSVs for several.
 - **Mixed verbs**: unlike the Seller API, this one uses GET extensively (22 of 48). Check with `show`.
 - **Limits**: 100 000 requests/day total; statistics exports are capped — max 62 days per export, max 10 campaigns per report, **only 1 concurrent export per account** (5 per organisation), daily export quota = активные кампании × 240, но не больше 2000/сутки. One campaign in a request = one export. Full table: `python3 scripts/lookup_endpoint.py tag-info Limits --api performance`.
+- **Campaign quotas clarified on 2026-10-05**: budget/strategy changes allow 500/day and 100/hour **for each campaign**. Product-addition limits count requests (1200/day, 200/hour, up to 1000 products/request); bid-change limits also count requests (6000/day, 500/hour, up to 10 000 products/request). Read `tag-info Limits --api performance` before scheduling campaign updates.
 - Deprecated methods exist here too (3) — `search`/`show` flag them, but unlike the Seller API their descriptions **don't always name a successor** (e.g. the per-SKU Search-Promo bid methods). Don't guess the replacement — check the section's remaining methods with `search --tag Search-Promo` and confirm the flow with the user.
 - **Doc-only tags** (`Token`, `Limits`, `Intro` here; `Auth`, `Environment` in the Seller spec) have no endpoints — they're prose. Read them with `tag-info`: e.g. `lookup_endpoint.py tag-info Token --api performance` prints the full auth walkthrough.
 
@@ -176,5 +177,9 @@ Performance-specific gotchas:
 For the affected workflows, consult the bundled operation descriptions and [official update notices](https://docs.ozon.ru/api/seller/#tag/News):
 
 - `/v1/product/certificate/products/list`: since 2026-09-28 use `last_id`/`limit`; the official snapshot still lists the retired `page`/`page_size` fields as deprecated.
-- Promotions: `/v2/actions/...` methods change behavior on **2026-10-13**, when the replaced v1 methods are scheduled to stop. Use the documented v2 schema and recheck the rollout notice when migrating.
-- FBS labels: the new `scanit` labels begin on **2026-10-05**. Check `/v3/posting/fbs/package-label/create` and `/v2/posting/fbs/package-label/get` plus the older methods' shutdown notices.
+- Promotions: the **2026-10-13** transition date has passed. Use `/v1/actions/products/update` for adding/updating products and the documented `/v2/actions/...` successors for the other affected methods. Some snapshot descriptions still say “until 13 October”; that text does not confirm live rollout completion.
+- Elastic/Maximum Boosting removal: the updated `/v2/actions/products/deactivate` description directs you to `/v1/actions/products/update` with `action_price` **greater than or equal to** the promotion limit. The earlier snapshot incorrectly said less than or equal; this changes a live price, so check the intended price before sending.
+- FBS labels: the four older methods (`/v2/posting/fbs/package-label`, `/v2/posting/fbs/package-label/create`, `/v1/posting/fbs/package-label/create`, `/v1/posting/fbs/package-label/get`) are deprecated and scheduled to stop on **2026-11-02**. Use `/v3/posting/fbs/package-label/create` and `/v2/posting/fbs/package-label/get`. New `scanit` labels apply since **2026-10-05**.
+- Product-list, stocks, and prices totals: migrate `total` to `total_items` before **2026-11-23**; product-list nests these under `result`.
+- Certificates: `/v2/product/certification/options`, `/v2/product/certification/params`, and `/v2/product/certificate/create` moved from beta to the main group on **2026-10-09**. Re-read their request schemas: `TECHNICAL_REGULATIONS_RF`, `TECHNICAL_REGULATIONS_CU`, and `GOST` were removed from the documented `accordance_type` values.
+- New operations: `/v1/barcode/delete` (2026-10-06) unlinks a barcode; it cannot unlink stock still held in a warehouse or stock sold less than six months ago. `/v1/supply-order/shipment-plan-compliance/get` (2026-10-09) is a beta read for shipment-plan compliance. Look up both before use.
