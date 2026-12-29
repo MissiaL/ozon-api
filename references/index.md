@@ -1,6 +1,6 @@
 # Ozon Seller API — индекс категорий
 
-Источник: [официальный OpenAPI](https://docs.ozon.ru/api/seller/swagger.json), проверен 2026-10-18. Полный спек: [ozon-seller-openapi.json](./ozon-seller-openapi.json) (483 путей / 483 операций).
+Источник: [официальный OpenAPI](https://docs.ozon.ru/api/seller/swagger.json), проверен 2026-12-29. Полный спек: [ozon-seller-openapi.json](./ozon-seller-openapi.json) (498 путей / 498 операций).
 
 **Не читай OpenAPI целиком.** Используй `scripts/lookup_endpoint.py` (`tags`/`search`/`show`).
 
@@ -32,44 +32,15 @@
 - `POST   /v2/posting/fbs/act/get-barcode` — Штрихкод для отгрузки отправления
 - `POST   /v2/posting/fbs/act/get-barcode/text` — Значение штрихкода для отгрузки отправления
 - `POST   /v2/posting/fbs/act/get-container-labels` — Этикетки для грузового места
-- `POST   /v2/posting/fbs/act/get-pdf` — Получить PDF c документами
+- `POST   /v2/posting/fbs/act/get-pdf` — Получить PDF с документами
 - `POST   /v2/posting/fbs/act/get-postings` — Список отправлений в акте
 - `POST   /v2/posting/fbs/act/list` — Список актов по отгрузкам
 - `POST   /v2/posting/fbs/digital/act/check-status` ⚠️ deprecated — Статус формирования накладной
 - `POST   /v2/posting/fbs/digital/act/get-pdf` ⚠️ deprecated — Получить лист отгрузки по перевозке
 
-## Обработка заказов FBS и rFBS (`FBS`, 25) — группа «Базовые методы»
-
-- `POST   /v1/posting/fbs/cancel-reason` — Причины отмены отправления
-- `POST   /v1/posting/fbs/package-label/create` ⚠️ deprecated — Создать задание на выгрузку этикеток
-- `POST   /v1/posting/fbs/package-label/get` ⚠️ deprecated — Получить файл с этикетками
-- `POST   /v1/posting/fbs/pick-up-code/verify` — Проверить код курьера
-- `POST   /v1/posting/fbs/restrictions` — Получить ограничения пункта приёма
-- `POST   /v1/posting/global/etgb` — Таможенные декларации ETGB
-- `POST   /v1/posting/unpaid-legal/product/list` — Список неоплаченных товаров, заказанных юридическими лицами
-- `POST   /v2/posting/fbs/arbitration` — Открыть спор по отправлению
-- `POST   /v2/posting/fbs/awaiting-delivery` — Передать отправление к отгрузке
-- `POST   /v2/posting/fbs/cancel` — Отменить отправление
-- `POST   /v2/posting/fbs/cancel-reason/list` — Причины отмены отправлений
-- `POST   /v2/posting/fbs/get-by-barcode` — Получить информацию об отправлении по штрихкоду
-- `POST   /v2/posting/fbs/package-label` ⚠️ deprecated — Напечатать этикетку
-- `POST   /v2/posting/fbs/package-label/create` ⚠️ deprecated — Создать задание на формирование этикеток
-- `POST   /v2/posting/fbs/package-label/get` — Получить файл с этикетками
-- `POST   /v2/posting/fbs/product/cancel` — Отменить отправку некоторых товаров в отправлении
-- `POST   /v2/posting/fbs/product/country/list` — Список доступных стран-изготовителей
-- `POST   /v2/posting/fbs/product/country/set` — Добавить информацию о стране-изготовителе товара
-- `POST   /v3/posting/fbs/get` — Получить информацию об отправлении по идентификатору
-- `POST   /v3/posting/fbs/list` ⚠️ deprecated — Список отправлений
-- `POST   /v3/posting/fbs/package-label/create` — Создать задание на формирование этикеток
-- `POST   /v3/posting/fbs/unfulfilled/list` ⚠️ deprecated — Список необработанных отправлений
-- `POST   /v3/posting/multiboxqty/set` — Указать количество коробок для многокоробочных отправлений
-- `POST   /v4/posting/fbs/list` — Получить список отправлений
-- `POST   /v4/posting/fbs/unfulfilled/list` — Получить список необработанных отправлений
-
-## Создание и управление заявками на поставку FBO (`FboSupplyRequest`, 25) — группа «Базовые методы»
+## Создание и управление заявками на поставку FBO (`FboSupplyRequest`, 27) — группа «Базовые методы»
 
 - `POST   /v1/cargoes-label/create` — Сгенерировать этикетки для грузомест
-- `GET    /v1/cargoes-label/file/{file_guid}` — Получить PDF с этикетками грузовых мест
 - `POST   /v1/cargoes-label/get` — Получить идентификатор этикетки для грузомест
 - `POST   /v1/cargoes/create` — Установка грузомест
 - `POST   /v1/cargoes/delete` — Удалить грузоместо в заявке на поставку
@@ -88,13 +59,44 @@
 - `POST   /v1/warehouse/fbo/list` — Поиск точек для отгрузки поставки
 - `POST   /v1/warehouse/fbo/seller/list` — Получить список складов продавца
 - `POST   /v2/cargoes/create/info` — Получить информацию по установке грузомест
+- `POST   /v2/cargoes/delete` — Удалить грузоместа и транспортные грузоместа в заявке на поставку
+- `POST   /v2/cargoes/delete/status` — Получить информацию о статусе удаления грузомест и транспортных грузомест
+- `POST   /v2/cargoes/get` — Получить информацию о грузоместах
 - `POST   /v2/cluster/list` — Получить информацию о макролокальных кластерах
 - `POST   /v2/draft/create/info` — Получить информацию о черновике заявки на поставку
 - `POST   /v2/draft/supply/create` — Создать заявку на поставку по черновику
 - `POST   /v2/draft/supply/create/status` — Получить информацию о создании заявки на поставку
 - `POST   /v2/draft/timeslot/info` — Получить список доступных таймслотов
 
-## Прочие методы (`BetaMethod`, 24) — группа «Бета-методы»
+## Обработка заказов FBS и rFBS (`FBS`, 25) — группа «Базовые методы»
+
+- `POST   /v1/posting/fbs/cancel-reason` — Причины отмены отправления
+- `POST   /v1/posting/fbs/package-label/create` ⚠️ deprecated — Создать задание на выгрузку этикеток
+- `POST   /v1/posting/fbs/package-label/get` ⚠️ deprecated — Получить файл с этикетками
+- `POST   /v1/posting/fbs/pick-up-code/verify` — Проверить код курьера
+- `POST   /v1/posting/fbs/restrictions` — Получить ограничения пункта приёма
+- `POST   /v1/posting/global/etgb` — Таможенные декларации ETGB
+- `POST   /v1/posting/unpaid-legal/product/list` — Список неоплаченных товаров, заказанных юридическими лицами
+- `POST   /v2/posting/fbs/arbitration` — Открыть спор по отправлению
+- `POST   /v2/posting/fbs/awaiting-delivery` — Передать отправление к отгрузке
+- `POST   /v2/posting/fbs/cancel` — Отменить отправление
+- `POST   /v2/posting/fbs/cancel-reason/list` — Причины отмены отправлений
+- `POST   /v2/posting/fbs/get-by-barcode` — Получить информацию об отправлении по штрихкоду
+- `POST   /v2/posting/fbs/package-label` — Напечатать этикетку
+- `POST   /v2/posting/fbs/package-label/create` ⚠️ deprecated — Создать задание на формирование этикеток
+- `POST   /v2/posting/fbs/package-label/get` — Получить файл с этикетками
+- `POST   /v2/posting/fbs/product/cancel` — Отменить отправку некоторых товаров в отправлении
+- `POST   /v2/posting/fbs/product/country/list` — Список доступных стран-изготовителей
+- `POST   /v2/posting/fbs/product/country/set` — Добавить информацию о стране-изготовителе товара
+- `POST   /v3/posting/fbs/get` — Получить информацию об отправлении по идентификатору
+- `POST   /v3/posting/fbs/list` ⚠️ deprecated — Список отправлений
+- `POST   /v3/posting/fbs/package-label/create` — Создать задание на формирование этикеток
+- `POST   /v3/posting/fbs/unfulfilled/list` ⚠️ deprecated — Список необработанных отправлений
+- `POST   /v3/posting/multiboxqty/set` — Указать количество коробок для многокоробочных отправлений
+- `POST   /v4/posting/fbs/list` — Получить список отправлений
+- `POST   /v4/posting/fbs/unfulfilled/list` — Получить список необработанных отправлений
+
+## Прочие методы (`BetaMethod`, 25) — группа «Бета-методы»
 
 - `POST   /v1/analytics/category/comparison` — Получить информацию о сравнении категорий
 - `POST   /v1/analytics/decommissioned-goods` — Получить отчёт о списанных товарах
@@ -107,28 +109,28 @@
 - `POST   /v1/finance/accrual/by-day` — Получить начисления за день
 - `POST   /v1/finance/accrual/postings` — Получить начисления по отправлениям
 - `POST   /v1/finance/accrual/types` — Получить справочник начислений
-- `POST   /v1/finance/balance` — Получить отчёт о балансе
 - `POST   /v1/posting/fbp/get` — Получить информацию об отправлении по идентификатору
-- `POST   /v1/product/stairway-discount/by-quantity/get` — Получить информацию о скидке от количества
-- `POST   /v1/product/stairway-discount/by-quantity/set` — Управлять скидкой от количества
+- `POST   /v1/product/mismatches/list` — Получить несоответствия характеристик товаров
 - `POST   /v1/product/visibility/info` — Получить информацию о видимости товара
 - `POST   /v1/product/visibility/set` — Настроить видимость товара на витрине Ozon и Ozon Селект
 - `POST   /v1/removal/from-stock/list` — Отчёт по вывозу и утилизации со стока FBO
 - `POST   /v1/removal/from-supply/list` — Отчёт по вывозу и утилизации с поставки FBO
-- `POST   /v1/report/realization/posting/create` — Получить позаказный отчёт о реализации товаров
+- `POST   /v1/report/finance/realization/list` — Получить список номеров отчётов о реализации товаров
+- `POST   /v1/report/finance/realization/number/create` — Получить идентификатор отчёта о реализации товаров по номеру
+- `POST   /v1/report/finance/realization/number/posting/create` — Получить идентификатор позаказного отчёта о реализации товаров по номеру
+- `POST   /v1/return/box/get-by-barcode` — Получить информацию о возвратных коробках по штрихкоду с этикетки
 - `POST   /v1/supply-order/shipment-plan-compliance/get` — Получить информацию о выполнении плана отгрузок
 - `POST   /v1/warehouse/rfbs/return-point/list` — Получить список пунктов возврата для склада rFBS
 - `POST   /v2/actions/discounts-task/list` — Получить список заявок на скидку
 - `POST   /v2/posting/digital/list` — Получить список отправлений
 
-## Загрузка и обновление товаров (`ProductAPI`, 21) — группа «Базовые методы»
+## Загрузка и обновление товаров (`ProductAPI`, 20) — группа «Базовые методы»
 
 - `POST   /v1/product/archive` — Перенести товар в архив
 - `POST   /v1/product/attributes/update` — Обновить характеристики товара
 - `POST   /v1/product/import-by-sku` — Создать товар по SKU
 - `POST   /v1/product/import/info` — Узнать статус добавления или обновления товара
 - `POST   /v1/product/info/description` — Получить описание товара
-- `POST   /v1/product/info/stocks-by-warehouse/fbo` — Получить информацию о стоках на складах FBO
 - `POST   /v1/product/info/subscription` — Количество подписавшихся на товар пользователей
 - `POST   /v1/product/info/wrong-volume` — Список товаров с некорректными ОВХ
 - `POST   /v1/product/pictures/import` ⚠️ deprecated — Загрузить или обновить изображения товара
@@ -144,6 +146,28 @@
 - `POST   /v3/product/list` — Список товаров
 - `POST   /v4/product/info/attributes` — Получить описание характеристик товара
 - `POST   /v4/product/info/limit` — Лимиты на ассортимент, создание и обновление товаров
+
+## Сертификаты качества (`CertificationAPI`, 19) — группа «Базовые методы»
+
+- `GET    /v1/product/certificate/accordance-types` — Список типов соответствия требованиям (версия 1)
+- `POST   /v1/product/certificate/bind` — Привязать сертификат к товару
+- `POST   /v1/product/certificate/create` ⚠️ deprecated — Добавить сертификаты для товаров
+- `POST   /v1/product/certificate/delete` — Удалить сертификат
+- `POST   /v1/product/certificate/info` — Информация о сертификате
+- `POST   /v1/product/certificate/list` — Список сертификатов
+- `POST   /v1/product/certificate/product_status/list` — Список возможных статусов товаров
+- `POST   /v1/product/certificate/products/list` ⚠️ deprecated — Список товаров, привязанных к сертификату
+- `POST   /v1/product/certificate/rejection_reasons/list` — Возможные причины отклонения сертификата
+- `POST   /v1/product/certificate/status/list` — Возможные статусы сертификатов
+- `GET    /v1/product/certificate/types` — Справочник типов документов
+- `POST   /v1/product/certificate/unbind` — Отвязать товар от сертификата
+- `POST   /v1/product/certification/list` — Список сертифицируемых категорий
+- `GET    /v2/product/certificate/accordance-types/list` — Список типов соответствия требованиям (версия 2)
+- `POST   /v2/product/certificate/create` — Создать сертификат качества
+- `POST   /v2/product/certificate/products/list` — Получить список товаров, которые привязаны к сертификату
+- `POST   /v2/product/certification/list` — Список сертифицируемых категорий
+- `POST   /v2/product/certification/options` — Получить параметры для создания сертификата качества
+- `POST   /v2/product/certification/params` — Получить обязательные параметры для создания сертификата качества
 
 ## Акции продавца (`SellerActions`, 18) — группа «Бета-методы»
 
@@ -165,27 +189,6 @@
 - `POST   /v1/seller-actions/update/multi-level-discount` — Обновить акцию с механикой «Многоуровневая скидка от суммы»
 - `POST   /v1/seller-actions/update/voucher` — Обновить акцию с механикой «Скидка по промокоду»
 - `POST   /v1/seller-actions/voucher/get` — Получить файл с промокодами в формате CSV
-
-## Сертификаты качества (`CertificationAPI`, 18) — группа «Базовые методы»
-
-- `GET    /v1/product/certificate/accordance-types` — Список типов соответствия требованиям (версия 1)
-- `POST   /v1/product/certificate/bind` — Привязать сертификат к товару
-- `POST   /v1/product/certificate/create` ⚠️ deprecated — Добавить сертификаты для товаров
-- `POST   /v1/product/certificate/delete` — Удалить сертификат
-- `POST   /v1/product/certificate/info` — Информация о сертификате
-- `POST   /v1/product/certificate/list` — Список сертификатов
-- `POST   /v1/product/certificate/product_status/list` — Список возможных статусов товаров
-- `POST   /v1/product/certificate/products/list` — Список товаров, привязанных к сертификату
-- `POST   /v1/product/certificate/rejection_reasons/list` — Возможные причины отклонения сертификата
-- `POST   /v1/product/certificate/status/list` — Возможные статусы сертификатов
-- `GET    /v1/product/certificate/types` — Справочник типов документов
-- `POST   /v1/product/certificate/unbind` — Отвязать товар от сертификата
-- `POST   /v1/product/certification/list` — Список сертифицируемых категорий
-- `GET    /v2/product/certificate/accordance-types/list` — Список типов соответствия требованиям (версия 2)
-- `POST   /v2/product/certificate/create` — Создать сертификат качества
-- `POST   /v2/product/certification/list` — Список сертифицируемых категорий
-- `POST   /v2/product/certification/options` — Получить параметры для создания сертификата качества
-- `POST   /v2/product/certification/params` — Получить обязательные параметры для создания сертификата качества
 
 ## Создание FBS-складов и управление ими (`FBSWarehouseSetup`, 17) — группа «Базовые методы»
 
@@ -245,22 +248,21 @@
 - `POST   /v3/supply-order/get` — Информация о заявке на поставку
 - `POST   /v3/supply-order/list` — Список заявок на поставку на склад Ozon
 
-## Работа с транспортными грузоместами FBO (`FBOTransport`, 14) — группа «Бета-методы»
+## Отчёты (`ReportAPI`, 13) — группа «Базовые методы»
 
-- `POST   /v1/cargoes/label/transport-by-order/create` — Сгенерировать этикетки для транспортных грузомест по идентификатору поставки
-- `POST   /v1/cargoes/label/transport-by-order/status` — Получить статус генерации этикеток для транспортных грузомеcт по идентификатору поставки
-- `POST   /v1/cargoes/label/transport/create` — Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа
-- `POST   /v1/cargoes/label/transport/status` — Получить статус генерации этикеток транспортных грузомест по идентификатору грузоместа
-- `POST   /v1/cargoes/supplies/get` — Получить информацию о грузоместах в поставках
-- `POST   /v1/cargoes/transport/activate` — Включить или отключить транспортные грузоместа в поставке
-- `POST   /v1/cargoes/transport/activate/status` — Получить статус включения или отключения транспортных грузомест
-- `POST   /v1/cargoes/transport/bind` — Связать или отвязать грузоместа и транспортные грузоместа
-- `POST   /v1/cargoes/transport/bind/status` — Получить статус связывания или отвязывания грузомест и транспортных грузомест
-- `POST   /v1/cargoes/transport/create` — Создать транспортное грузоместо
-- `POST   /v1/cargoes/transport/create/status` — Получить статус создания транспортного грузоместа
-- `POST   /v2/cargoes/delete` — Удалить грузоместа и транспортные грузоместа в заявке на поставку
-- `POST   /v2/cargoes/delete/status` — Получить информацию о статусе удаления грузомест и транспортных грузомест
-- `POST   /v2/cargoes/get` — Получить информацию о грузоместах
+- `POST   /v1/finance/balance` — Получить отчёт о балансе
+- `POST   /v1/finance/cash-flow-statement/list` ⚠️ deprecated — Финансовый отчёт
+- `POST   /v1/report/discounted/create` — Отчёт об уценённых товарах
+- `POST   /v1/report/info` — Информация об отчёте
+- `POST   /v1/report/list` — Список отчётов
+- `POST   /v1/report/marked-products-sales/create` — Сгенерировать отчёт по продажам товаров с маркировкой
+- `POST   /v1/report/placement/by-products/create` — Получить отчёт о стоимости размещения по товарам
+- `POST   /v1/report/placement/by-supplies/create` — Получить отчёт о стоимости размещения по поставкам
+- `POST   /v1/report/postings/create` — Отчёт об отправлениях
+- `POST   /v1/report/products/create` — Отчёт по товарам
+- `POST   /v1/report/realization/posting/create` ⚠️ deprecated — Получить позаказный отчёт о реализации товаров
+- `POST   /v1/report/warehouse/stock` — Отчёт об остатках на FBS-складе
+- `POST   /v2/report/returns/create` — Отчёт о возвратах
 
 ## Работа с грузоместами FBS (`CarriageAPI`, 13) — группа «Бета-методы»
 
@@ -308,19 +310,20 @@
 - `POST   /v1/pricing-strategy/strategy-ids-by-product-ids` — Список идентификаторов стратегий
 - `POST   /v1/pricing-strategy/update` — Обновить стратегию
 
-## Отчёты (`ReportAPI`, 11) — группа «Базовые методы»
+## Цены и остатки товаров (`Prices&StocksAPI`, 12) — группа «Базовые методы»
 
-- `POST   /v1/finance/cash-flow-statement/list` — Финансовый отчёт
-- `POST   /v1/report/discounted/create` — Отчёт об уценённых товарах
-- `POST   /v1/report/info` — Информация об отчёте
-- `POST   /v1/report/list` — Список отчётов
-- `POST   /v1/report/marked-products-sales/create` — Сгенерировать отчёт по продажам товаров с маркировкой
-- `POST   /v1/report/placement/by-products/create` — Получить отчёт о стоимости размещения по товарам
-- `POST   /v1/report/placement/by-supplies/create` — Получить отчёт о стоимости размещения по поставкам
-- `POST   /v1/report/postings/create` — Отчёт об отправлениях
-- `POST   /v1/report/products/create` — Отчёт по товарам
-- `POST   /v1/report/warehouse/stock` — Отчёт об остатках на FBS-складе
-- `POST   /v2/report/returns/create` — Отчёт о возвратах
+- `POST   /v1/product/action/timer/status` — Получить статус установленного таймера
+- `POST   /v1/product/action/timer/update` — Обновить таймер актуальности ограничений для акций и стратегий
+- `POST   /v1/product/import/prices` — Обновить цену
+- `POST   /v1/product/info/discounted` — Узнать информацию об уценке и основном товаре по SKU уценённого товара
+- `POST   /v1/product/info/stocks-by-warehouse/fbo` — Получить информацию об остатках на складах FBO
+- `POST   /v1/product/info/stocks-by-warehouse/fbs` — Информация об остатках на складах продавца (FBS и rFBS)
+- `POST   /v1/product/info/warehouse/stocks` — Получить информацию по остаткам на складе FBS и rFBS
+- `POST   /v1/product/update/discount` — Установить скидку на уценённый товар
+- `POST   /v2/product/info/stocks-by-warehouse/fbs` — Получить информацию об остатках на складах продавца
+- `POST   /v2/products/stocks` — Обновить количество товаров на складах
+- `POST   /v4/product/info/stocks` — Информация о количестве товаров
+- `POST   /v5/product/info/prices` — Получить информацию о цене товара
 
 ## Работа с созданной поставкой FBP (`DeliveryFBP`, 11) — группа «Бета-методы»
 
@@ -330,25 +333,25 @@
 - `POST   /v1/fbp/act-to/get` — Получить статус генерации транспортной накладной
 - `POST   /v1/fbp/archive/get` — Получить информацию о завершённой поставке
 - `POST   /v1/fbp/archive/list` — Получить список завершённых поставок
-- `POST   /v1/fbp/label/create` — Cоздать задание на генерацию этикеток
+- `POST   /v1/fbp/label/create` — Создать задание на генерацию этикеток
 - `POST   /v1/fbp/label/get` — Получить статус задания на генерацию этикеток
 - `POST   /v1/fbp/order/get` — Получить информацию о конкретной поставке
 - `POST   /v1/fbp/order/list` — Получить список поставок
 - `POST   /v1/posting/fbp/list` — Получить список отправлений
 
-## Цены и остатки товаров (`Prices&StocksAPI`, 11) — группа «Базовые методы»
+## Работа с транспортными грузоместами FBO (`FBOTransport`, 11) — группа «Базовые методы»
 
-- `POST   /v1/product/action/timer/status` — Получить статус установленного таймера
-- `POST   /v1/product/action/timer/update` — Обновление таймера актуальности минимальной цены
-- `POST   /v1/product/import/prices` — Обновить цену
-- `POST   /v1/product/info/discounted` — Узнать информацию об уценке и основном товаре по SKU уценённого товара
-- `POST   /v1/product/info/stocks-by-warehouse/fbs` — Информация об остатках на складах продавца (FBS и rFBS)
-- `POST   /v1/product/info/warehouse/stocks` — Получить информацию по остаткам на складе FBS и rFBS
-- `POST   /v1/product/update/discount` — Установить скидку на уценённый товар
-- `POST   /v2/product/info/stocks-by-warehouse/fbs` — Получить информацию об остатках на складах продавца
-- `POST   /v2/products/stocks` — Обновить количество товаров на складах
-- `POST   /v4/product/info/stocks` — Информация о количестве товаров
-- `POST   /v5/product/info/prices` — Получить информацию о цене товара
+- `POST   /v1/cargoes/label/transport-by-order/create` — Сгенерировать этикетки для транспортных грузомест по идентификатору поставки
+- `POST   /v1/cargoes/label/transport-by-order/status` — Получить статус генерации этикеток для транспортных грузомест по идентификатору поставки
+- `POST   /v1/cargoes/label/transport/create` — Сгенерировать этикетки транспортных грузомест по идентификатору грузоместа
+- `POST   /v1/cargoes/label/transport/status` — Получить статус генерации этикеток транспортных грузомест по идентификатору грузоместа
+- `POST   /v1/cargoes/supplies/get` — Получить информацию о грузоместах в поставках
+- `POST   /v1/cargoes/transport/activate` — Включить или отключить транспортные грузоместа в поставке
+- `POST   /v1/cargoes/transport/activate/status` — Получить статус включения или отключения транспортных грузомест
+- `POST   /v1/cargoes/transport/bind` — Связать или отвязать грузоместа и транспортные грузоместа
+- `POST   /v1/cargoes/transport/bind/status` — Получить статус связывания или отвязывания грузомест и транспортных грузомест
+- `POST   /v1/cargoes/transport/create` — Создать транспортное грузоместо
+- `POST   /v1/cargoes/transport/create/status` — Получить статус создания транспортного грузоместа
 
 ## Premium-методы (`Premium`, 10) — группа «Premium-методы»
 
@@ -397,8 +400,8 @@
 - `POST   /v1/finance/document-b2b-sales/json` — Реестр продаж юридическим лицам в JSON-формате
 - `POST   /v1/finance/mutual-settlement` — Отчёт о взаиморасчётах
 - `POST   /v1/finance/products/buyout` — Отчёт о выкупленных товарах
-- `POST   /v1/finance/realization/posting` — Позаказный отчёт о реализации товаров
-- `POST   /v2/finance/realization` — Отчёт о реализации товаров (версия 2)
+- `POST   /v1/finance/realization/posting` ⚠️ deprecated — Позаказный отчёт о реализации товаров
+- `POST   /v2/finance/realization` ⚠️ deprecated — Отчёт о реализации товаров (версия 2)
 - `POST   /v3/finance/transaction/list` — Список транзакций
 - `POST   /v3/finance/transaction/totals` — Суммы транзакций
 
@@ -413,7 +416,7 @@
 - `POST   /v1/return/giveout/list` — Список возвратных отгрузок
 - `POST   /v1/returns/company/fbs/info` — Количество возвратов FBS
 
-## Работа с FBP-черновиками c доставкой drop-off (`DraftDropOffFBP`, 8) — группа «Бета-методы»
+## Работа с FBP-черновиками с доставкой drop-off (`DraftDropOffFBP`, 8) — группа «Бета-методы»
 
 - `POST   /v1/fbp/draft/drop-off/create` — Создать черновик для доставки в drop-off пункт
 - `POST   /v1/fbp/draft/drop-off/delete` — Удалить черновик для доставки в drop-off пункт
@@ -435,9 +438,20 @@
 - `POST   /v1/question/list` — Список вопросов
 - `POST   /v1/question/top-sku` — Товары с наибольшим количеством вопросов
 
+## Работа с инструментом «Сбор первых отзывов» (`ReviewAPIBeta`, 8) — группа «Бета-методы»
+
+- `POST   /v1/review/first-reviews-collection/planned-product/activate` — Запустить запланированный сбор отзывов
+- `POST   /v1/review/first-reviews-collection/product/add` — Добавить товары в сбор отзывов
+- `POST   /v1/review/first-reviews-collection/product/delete` — Удалить товары из сбора отзывов
+- `POST   /v1/review/first-reviews-collection/product/list` — Получить список товаров, которые участвуют в сборе отзывов
+- `POST   /v1/review/first-reviews-collection/product/list-detailed` — Получить информацию о товарах в сборе отзывов
+- `POST   /v1/review/first-reviews-collection/product/repeat` — Повторить сбор отзывов
+- `POST   /v1/review/first-reviews-collection/product/toggle` — Остановить или продолжить сбор отзывов
+- `POST   /v1/review/first-reviews-collection/product/update-target` — Изменить цель по отзывам
+
 ## Доставка rFBS (`DeliveryrFBS`, 7) — группа «Базовые методы»
 
-- `POST   /v1/posting/cutoff/set` — Уточнить дату отгрузки отправления
+- `POST   /v1/posting/cutoff/set` ⚠️ deprecated — Уточнить дату отгрузки отправления
 - `POST   /v1/posting/fbs/timeslot/change-restrictions` — Доступные даты для переноса доставки
 - `POST   /v1/posting/fbs/timeslot/set` — Перенести дату доставки
 - `POST   /v2/fbs/posting/delivered` — Изменить статус на «Доставлено»
@@ -465,7 +479,7 @@
 - `POST   /v1/return/pass/delete` — Удалить пропуск для возврата
 - `POST   /v1/return/pass/update` — Обновить пропуск для возврата
 
-## Работа с пуш-уведомлениями (`Notification`, 7) — группа «Бета-методы»
+## Работа с пуш-уведомлениями (`Notification`, 7) — группа «Базовые методы»
 
 - `POST   /v1/notification/check` — Проверить URL-адрес для уведомлений
 - `POST   /v1/notification/delete` — Удалить URL-адрес для уведомлений
@@ -505,11 +519,19 @@
 
 ## Доставка (`DeliveryAPI`, 5) — группа «Ozon Доставка»
 
-- `POST   /v1/delivery/check` — Проверить доступность доставки для покупателя
+- `POST   /v1/delivery/check` — Проверить необходимость указания электронной почты покупателя
 - `POST   /v1/delivery/map` — Отрисовать точки на карте
 - `POST   /v1/delivery/point/info` — Получить информацию о точке самовывоза
 - `POST   /v1/delivery/point/list` — Получить список точек самовывоза
 - `POST   /v2/delivery/checkout` — Получить доступные варианты доставки
+
+## Заказы (`OrderAPI`, 5) — группа «Ozon Доставка»
+
+- `POST   /v1/order/cancel` — Отменить заказ
+- `POST   /v1/order/cancel/check` — Проверить возможность отмены заказа
+- `POST   /v1/order/cancel/status` — Получить статус отмены заказа
+- `POST   /v1/order/code/get` — Получить код выдачи заказа
+- `POST   /v2/order/create` — Создать заказ
 
 ## Работа с FBP-поставками с доставкой direct (`OrderDirectFBP`, 5) — группа «Бета-методы»
 
@@ -541,13 +563,6 @@
 - `POST   /v1/returns/settings/utilization/info` — Получить настройки автоутилизации
 - `POST   /v1/returns/settings/utilization/update` — Обновить настройки автоутилизации
 
-## Заказы (`OrderAPI`, 4) — группа «Ozon Доставка»
-
-- `POST   /v1/order/cancel` — Отменить заказ
-- `POST   /v1/order/cancel/check` — Проверить возможность отмены заказа
-- `POST   /v1/order/cancel/status` — Получить статус отмены заказа
-- `POST   /v2/order/create` — Создать заказ
-
 ## Накладные (`SupplierAPI`, 4) — группа «Базовые методы»
 
 - `POST   /v1/invoice/delete` — Удалить ссылку на счёт-фактуру
@@ -555,7 +570,7 @@
 - `POST   /v2/invoice/create-or-update` — Создать или изменить счёт-фактуру
 - `POST   /v2/invoice/get` — Получить информацию о счёте-фактуре
 
-## Работа с актами FBO (`SupplyOrderAPI`, 4) — группа «Бета-методы»
+## Работа с актами FBO (`SupplyOrderAPI`, 4) — группа «Базовые методы»
 
 - `POST   /v1/supply-order/act/accept` — Согласовать акт
 - `POST   /v1/supply-order/act/accept/status` — Получить статус согласования акта
@@ -573,7 +588,7 @@
 
 - `POST   /v1/analytics/stocks` — Получить аналитику по остаткам
 - `POST   /v1/analytics/turnover/stocks` — Оборачиваемость товара
-- `POST   /v2/analytics/stock_on_warehouses` — Отчёт по остаткам и товарам
+- `POST   /v2/analytics/stock_on_warehouses` ⚠️ deprecated — Отчёт по остаткам и товарам
 
 ## Возвраты товаров rFBS (`RFBSReturnsAPI`, 3) — группа «Базовые методы»
 
@@ -610,6 +625,12 @@
 - `POST   /v1/fbp/draft/get` — Получить информацию о черновике поставки
 - `POST   /v1/fbp/draft/list` — Список черновиков поставки
 - `POST   /v1/fbp/warehouse/list` — Получить список партнёрских складов
+
+## Работа с маркировкой (`ProductMarking`, 3) — группа «Бета-методы»
+
+- `POST   /v1/product/marking/gtin/add` — Добавить GTIN
+- `POST   /v1/product/marking/gtin/delete` — Удалить GTIN
+- `POST   /v1/product/marking/info/list` — Получить информацию о маркировке товаров
 
 ## Работа с цифровыми товарами (`Digital`, 3) — группа «Базовые методы»
 

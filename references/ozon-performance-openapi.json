@@ -2625,7 +2625,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/extstatStatisticsRequestID"
+                  "$ref": "#/components/schemas/extstatVendorStatisticsRequestID"
                 }
               }
             }
@@ -3231,11 +3231,11 @@
         "properties": {
           "UUID": {
             "type": "string",
-            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/VendorStatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
+            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/StatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
           },
           "vendor": {
             "type": "boolean",
-            "description": "Если запрашивается отчёт с аналитикой внешнего трафика  — `true`."
+            "description": "`true`, если запрашивается отчёт с аналитикой внешнего трафика.\n"
           }
         }
       },
@@ -3388,7 +3388,7 @@
         "properties": {
           "UUID": {
             "type": "string",
-            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/VendorStatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
+            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/StatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
           }
         }
       },
@@ -3397,7 +3397,7 @@
         "properties": {
           "UUID": {
             "type": "string",
-            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/VendorStatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
+            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/StatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
           }
         }
       },
@@ -3451,11 +3451,11 @@
         "properties": {
           "UUID": {
             "type": "string",
-            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/VendorStatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
+            "description": "Уникальный идентификатор отправленного запроса. \n\nПо нему можно [проверить статус формирования отчёта](#operation/StatisticsCheck) и [скачать отчёт](#operation/DownloadStatistics).\n"
           },
           "vendor": {
             "type": "boolean",
-            "description": "Если запрашивается отчёт с аналитикой внешнего трафика  — `true`."
+            "description": "`true`, если запрашивается отчёт с аналитикой внешнего трафика.\n"
           }
         }
       },
@@ -4594,6 +4594,19 @@
           }
         }
       },
+      "extstatVendorStatisticsRequestID": {
+        "type": "object",
+        "properties": {
+          "UUID": {
+            "type": "string",
+            "description": "Уникальный идентификатор отправленного запроса. \n\nЧтобы проверить статус формирования отчёта:\n- если `vendor = false` — используйте метод [/api/client/statistics/{UUID}](#operation/StatisticsCheck);\n- `vendor = true` — используйте метод [/api/client/vendors/statistics/{UUID}](#operation/VendorStatisticsCheck). \n\nСкачайте отчёт методом [/api/client/statistics/report](#operation/DownloadStatistics).\n"
+          },
+          "vendor": {
+            "type": "boolean",
+            "description": "`true`, если запрашивается отчёт с аналитикой внешнего трафика.\n"
+          }
+        }
+      },
       "extstatVendorStatisticsResponse": {
         "type": "object",
         "description": "Информация об отчёте.",
@@ -4808,7 +4821,7 @@
   },
   "x-source": {
     "url": "https://docs.ozon.ru/api/performance/swagger.json",
-    "checked_at": "2026-10-18",
-    "sha256": "c0a023d3b3b221eba166aede9837754e573ab788303b6ae38841955db8e3b1c0"
+    "checked_at": "2026-12-29",
+    "sha256": "fae1d1fbe6882009a54658eb7ea794a64040838008cb300e5ce49a821afda943"
   }
 }

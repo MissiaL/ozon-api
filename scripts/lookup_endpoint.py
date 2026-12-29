@@ -18,7 +18,7 @@ Usage:
 
     # Show full details for a specific path (and optionally method):
     python3 lookup_endpoint.py show /v3/product/info/list
-    python3 lookup_endpoint.py show /v2/posting/fbs/get --method post
+    python3 lookup_endpoint.py show /v3/posting/fbs/get --method post
     python3 lookup_endpoint.py show /api/client/campaign --api performance
 
     # List all categories (tags) with endpoint counts:

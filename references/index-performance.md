@@ -1,6 +1,6 @@
 # Ozon Performance API (реклама) — индекс категорий
 
-Источник: [официальный OpenAPI](https://docs.ozon.ru/api/performance/swagger.json), проверен 2026-10-18. Полный спек: [ozon-performance-openapi.json](./ozon-performance-openapi.json) (47 путей / 48 операций).
+Источник: [официальный OpenAPI](https://docs.ozon.ru/api/performance/swagger.json), проверен 2026-12-29. Полный спек: [ozon-performance-openapi.json](./ozon-performance-openapi.json) (47 путей / 48 операций).
 
 **Не читай OpenAPI целиком.** Используй `scripts/lookup_endpoint.py` (`tags`/`search`/`show`).
 
